@@ -1,0 +1,62 @@
+<!-- 案例12:Flexbox实战 - 导航栏布局 -->
+<!-- 文件路径:frontend-practice/11-html-css-cases/11-flexbox-navbar.html -->
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flexbox实战 - 导航栏</title>
+    <style>
+        /* 导航栏容器 */
+        .navbar {
+            display: flex;  /* Flex布局 */
+            justify-content: space-between;  /* 两端对齐 */
+            align-items: center;  /* 垂直居中 */
+            padding: 10px 20px;
+            background-color: #fff;
+            border-bottom: 1px solid #d9d9d9;
+        }
+
+        /* Logo区域 */
+        .logo {
+            flex-shrink: 0;  /* 不缩小:固定宽度 */
+            font-size: 24px;
+            font-weight: bold;
+            color: #1890ff;
+        }
+
+        /* 菜单区域 */
+        .nav-menu {
+            display: flex;  /* 菜单也用Flex布局 */
+            gap: 20px;  /* 项目间距 */
+        }
+
+        /* 菜单项 */
+        .nav-menu a {
+            color: #595959;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+
+        .nav-menu a:hover {
+            background-color: #e6f3ff;
+            color: #1890ff;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">腾讯商城</div>
+        <div class="nav-menu">
+            <a href="#">首页</a>
+            <a href="#">商品</a>
+            <a href="#">购物车</a>
+            <a href="#">我的</a>
+        </div>
+    </nav>
+
+</body>
+</html>

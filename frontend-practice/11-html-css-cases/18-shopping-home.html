@@ -1,0 +1,322 @@
+<!-- 案例18:商城首页完整实现 -->
+<!-- 文件路径:frontend-practice/11-html-css-cases/18-shopping-home.html -->
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>综合实战 - 商城首页</title>
+    <style>
+        /* ========== 全局样式 ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #595959;
+            background-color: #f5f5f5;
+        }
+
+        /* ========== 导航栏 ========== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background-color: #fff;
+            border-bottom: 1px solid #d9d9d9;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1890ff;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-menu a {
+            color: #595959;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .nav-menu a:hover {
+            background-color: #e6f3ff;
+            color: #1890ff;
+        }
+
+        /* ========== Banner区域 ========== */
+        .banner {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #1890ff, #722ed1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            text-align: center;
+        }
+
+        .banner h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .banner p {
+            font-size: 20px;
+            opacity: 0.9;
+        }
+
+        /* ========== 商品列表 ========== */
+        .products-section {
+            padding: 30px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 28px;
+            color: #262626;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .product-card {
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background-color: #e6f3ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 48px;
+            color: #1890ff;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-name {
+            font-size: 18px;
+            color: #262626;
+            margin-bottom: 8px;
+        }
+
+        .product-desc {
+            font-size: 14px;
+            color: #8c8c8c;
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            font-size: 22px;
+            color: #fa8c16;
+            font-weight: bold;
+        }
+
+        /* ========== 页脚 ========== */
+        .footer {
+            background-color: #262626;
+            color: #fff;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: #1890ff;
+        }
+
+        /* ========== 响应式设计 ========== */
+        @media screen and (max-width: 1024px) {
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .banner {
+                height: 300px;
+            }
+
+            .banner h1 {
+                font-size: 32px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .banner h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="logo">腾讯商城</div>
+        <div class="nav-menu">
+            <a href="#">首页</a>
+            <a href="#">商品</a>
+            <a href="#">购物车</a>
+            <a href="#">我的</a>
+        </div>
+    </nav>
+
+    <!-- Banner区域 -->
+    <section class="banner">
+        <h1>馒头直播间热销商品</h1>
+        <p>AI产品实战经验分享,助力职场进阶</p>
+    </section>
+
+    <!-- 商品列表 -->
+    <section class="products-section">
+        <h2 class="section-title">热门推荐</h2>
+        <div class="product-grid">
+            <!-- 商品卡片 -->
+            <div class="product-card">
+                <div class="product-image">📱</div>
+                <div class="product-info">
+                    <h3 class="product-name">馒头直播间</h3>
+                    <p class="product-desc">AI产品实战经验分享</p>
+                    <p class="product-price">¥99.00</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">💻</div>
+                <div class="product-info">
+                    <h3 class="product-name">AI实战课程</h3>
+                    <p class="product-desc">从入门到精通完整课程</p>
+                    <p class="product-price">¥199.00</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">📚</div>
+                <div class="product-info">
+                    <h3 class="product-name">技术书籍</h3>
+                    <p class="product-desc">前端开发权威指南</p>
+                    <p class="product-price">¥59.00</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">🎓</div>
+                <div class="product-info">
+                    <h3 class="product-name">在线训练营</h3>
+                    <p class="product-desc">30天快速入门前端</p>
+                    <p class="product-price">¥299.00</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">🎵</div>
+                <div class="product-info">
+                    <h3 class="product-name">音频课程</h3>
+                    <p class="product-desc">随时随地学习</p>
+                    <p class="product-price">¥49.00</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">🎮</div>
+                <div class="product-info">
+                    <h3 class="product-name">游戏周边</h3>
+                    <p class="product-desc">腾讯游戏周边商品</p>
+                    <p class="product-price">¥79.00</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">☕</div>
+                <div class="product-info">
+                    <h3 class="product-name">咖啡杯</h3>
+                    <p class="product-desc">腾讯定制周边</p>
+                    <p class="product-price">¥39.00</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">🎁</div>
+                <div class="product-info">
+                    <h3 class="product-name">礼品卡</h3>
+                    <p class="product-desc">送礼首选</p>
+                    <p class="product-price">¥199.00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="#">隐私政策</a>
+            <a href="#">用户协议</a>
+            <a href="#">联系我们</a>
+            <a href="#">帮助中心</a>
+        </div>
+        <p>© 2026 腾讯商城 版权所有</p>
+    </footer>
+
+</body>
+</html>

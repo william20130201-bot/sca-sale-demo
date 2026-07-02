@@ -1,0 +1,30 @@
+# Java Maven
+target/
+*.class
+*.jar
+*.war
+*.log
+
+# Node
+sca-ui/node_modules/
+sca-ui/dist/
+sca-ui/.cache/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+*.yml.bak
+*.properties.bak
+
+# CodeBuddy workspace data
+.workbuddy/
+.codebuddy/

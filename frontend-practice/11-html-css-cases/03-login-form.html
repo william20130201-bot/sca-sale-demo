@@ -1,0 +1,79 @@
+<!-- 案例03:登录表单实战 -->
+<!-- 文件路径:frontend-practice/11-html-css-cases/03-login-form.html -->
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>表单实战 - 用户登录</title>
+</head>
+<body>
+
+    <main>
+        <section class="login-section">
+            <h2>用户登录</h2>
+
+            <!-- ========== 登录表单 ========== -->
+            <form action="/login" method="POST">
+            <!-- form标签:表单容器 -->
+            <!-- action="/login":提交地址 -->
+            <!-- method="POST":提交方式 -->
+
+                <!-- 用户名输入 -->
+                <div class="form-group">
+                    <label for="username">用户名:</label>
+                    <!-- label标签:表单标签,for属性关联输入框id -->
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="请输入用户名"
+                        required
+                        minlength="3"
+                        maxlength="20"
+                        autocomplete="username"
+                    >
+                </div>
+
+                <!-- 密码输入 -->
+                <div class="form-group">
+                    <label for="password">密码:</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="请输入密码(6-16位)"
+                        required
+                        minlength="6"
+                        maxlength="16"
+                        pattern="[a-zA-Z0-9]{6,16}"
+                    >
+                </div>
+
+                <!-- 记住登录 -->
+                <div class="form-group">
+                    <label>
+                        <input
+                            type="checkbox"
+                            name="remember"
+                            value="yes"
+                            checked
+                        >
+                        记住登录状态
+                    </label>
+                </div>
+
+                <!-- 登录按钮 -->
+                <button type="submit">登录</button>
+                <button type="reset">重置</button>
+
+            </form>
+
+        </section>
+    </main>
+
+</body>
+</html>

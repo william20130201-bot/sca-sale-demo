@@ -1,0 +1,106 @@
+<!-- 案例02:HTML5语义标签实战 - 商城首页骨架 -->
+<!-- 文件路径:frontend-practice/11-html-css-cases/02-semantic-tags.html -->
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>语义标签实战 - 商城首页</title>
+</head>
+<body>
+
+    <!-- ========== 页头区域 ========== -->
+    <header>
+    <!-- header标签:页头,包含Logo、搜索栏、登录按钮 -->
+
+        <div class="logo">腾讯商城</div>
+        <!-- div标签:无语义容器 -->
+
+        <nav>
+        <!-- nav标签:导航栏 -->
+
+            <a href="#home">首页</a>
+            <a href="#products">商品</a>
+            <a href="#cart">购物车</a>
+
+        </nav>
+
+        <form class="search-form">
+        <!-- form标签:表单容器 -->
+
+            <input type="search" placeholder="搜索商品">
+            <button type="submit">搜索</button>
+
+        </form>
+
+    </header>
+
+
+    <!-- ========== 主内容区域 ========== -->
+    <main>
+    <!-- main标签:网页主要内容区域 -->
+
+        <section id="home">
+        <!-- section标签:章节区域 -->
+
+            <h2>热门推荐</h2>
+
+            <article>
+            <!-- article标签:文章/独立内容块 -->
+
+                <h3>馒头直播间</h3>
+                <p>腾讯高管馒头直播分享AI产品实战经验...</p>
+
+            </article>
+
+        </section>
+
+
+        <section id="products">
+        <!-- 第二个section,商品列表 -->
+
+            <h2>商品列表</h2>
+
+            <!-- 商品列表内容会在CSS3章节实现 -->
+
+        </section>
+
+    </main>
+
+
+    <!-- ========== 侧边栏区域 ========== -->
+    <aside>
+    <!-- aside标签:侧边栏 -->
+
+        <h2>热门分类</h2>
+
+        <ul>
+        <!-- ul标签:无序列表 -->
+
+            <li><a href="#">数码产品</a></li>
+            <li><a href="#">服装鞋帽</a></li>
+            <li><a href="#">食品饮料</a></li>
+
+        </ul>
+
+    </aside>
+
+
+    <!-- ========== 页脚区域 ========== -->
+    <footer>
+    <!-- footer标签:页脚 -->
+
+        <p>© 2026 腾讯商城 版权所有</p>
+
+        <address>
+        <!-- address标签:联系信息 -->
+
+            邮箱: <a href="mailto:service@qq.com">service@qq.com</a>
+
+        </address>
+
+    </footer>
+
+</body>
+</html>

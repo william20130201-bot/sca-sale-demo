@@ -1,0 +1,84 @@
+<!-- 案例06:盒模型实战 - 商品卡片 -->
+<!-- 文件路径:frontend-practice/11-html-css-cases/06-box-model.html -->
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>盒模型实战 - 商品卡片</title>
+    <style>
+        /* 全局盒模型设置 */
+        * {
+            box-sizing: border-box;
+            /* border-box:宽度包含padding和border */
+        }
+
+        /* 商品卡片样式 */
+        .product-card {
+            width: 300px;
+            height: 400px;
+            padding: 20px;
+            border: 1px solid #d9d9d9;
+            margin: 15px;
+            background-color: #fff;
+
+            /* 盒子实际占用空间:border-box模式:300px × 400px */
+        }
+
+        /* padding分方向设置 */
+        .product-card-v2 {
+            padding-top: 10px;
+            padding-right: 15px;
+            padding-bottom: 20px;
+            padding-left: 15px;
+
+            /* 简写方式 */
+            padding: 10px 15px 20px 15px; /* 上 右 下 左 */
+        }
+
+        /* margin分方向设置 */
+        .product-card-v3 {
+            margin-top: 10px;
+            margin-right: auto;
+            margin-bottom: 20px;
+            margin-left: auto;
+
+            /* 块级元素水平居中 */
+            margin: 0 auto;
+        }
+
+        /* border分方向设置 */
+        .product-card-v4 {
+            border-top: 1px solid #1890ff;
+            border-right: 2px dashed #52c41a;
+            border-bottom: 1px solid #fa8c16;
+            border-left: none;
+        }
+
+        /* 盒模型可视化调试 */
+        .debug-box {
+            background-color: #fff;             /* 内容区:白色 */
+            padding: 20px;
+            background-color: #e6f3ff;          /* padding区:浅蓝 */
+            border: 5px solid #1890ff;          /* border区:蓝色 */
+            margin: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>盒模型实战 - 商品卡片</h1>
+
+    <div class="product-card">
+        <!-- 商品卡片内容 -->
+        <h3>馒头直播间</h3>
+        <p>腾讯高管馒头直播分享AI产品实战经验</p>
+    </div>
+
+    <div class="debug-box">
+        <p>盒模型可视化调试:观察padding、border、margin区域</p>
+    </div>
+
+</body>
+</html>

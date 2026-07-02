@@ -1,0 +1,44 @@
+server:
+  port: 8000
+
+spring:
+  cloud:
+    gateway:
+      # 路由规则
+      routes:
+        # 认证服务
+        - id: sca-auth
+          uri: lb://sca-auth
+          predicates:
+            - Path=/auth/**
+        # 系统服务
+        - id: sca-system
+          uri: lb://sca-system
+          predicates:
+            - Path=/system/**
+        # 商品服务
+        - id: sca-product
+          uri: lb://sca-product
+          predicates:
+            - Path=/product/**
+        # 库存服务
+        - id: sca-inventory
+          uri: lb://sca-inventory
+          predicates:
+            - Path=/inventory/**
+
+# 网关白名单（不需要鉴权的路径）
+gateway:
+  ignore:
+    whites:
+      - /auth/login
+      - /auth/register
+      - /*/v2/api-docs
+      - /*/swagger-resources/**
+      - /*/v3/api-docs/**
+      - /*/doc.html
+      - /*/webjars/**
+
+logging:
+  level:
+    com.sca.gateway: debug
